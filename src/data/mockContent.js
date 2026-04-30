@@ -20,7 +20,7 @@ export const HERO = {
     'A rogue artificial intelligence has locked down the world\'s financial core. Learn advanced encryption and network penetration through the eyes of a digital insurgent.',
   image: heroImg,
   posterImage: playerPoster,
-  videoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+  videoSrc: '/videos/quantum-heist.mp4',
 };
 
 export const CONTINUE_WATCHING = [
@@ -76,7 +76,7 @@ export const EPISODES = [
     season: 1,
     duration: 2891, // seconds = 48:11
     description: 'Marcus Zero breaches the Nexus Protocol firewall for the first time.',
-    videoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+    videoSrc: '/videos/quantum-heist.mp4',
     poster: playerPoster,
     chapter: 'CHAPTER ONE: THE GRID PARADOX',
   },

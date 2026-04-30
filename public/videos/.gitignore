@@ -1,0 +1,6 @@
+# Ignore video files — place your local videos here, they won't be committed to git.
+# The app expects: quantum-heist.mp4
+*.mp4
+*.webm
+*.mov
+*.avi
