@@ -1,128 +1,156 @@
-# StoryLearn — Netflix-Style Learning Platform
+# 🎬 StoryLearn — Cyberpunk Streaming Platform
 
-A production-grade streaming platform built with React + Vite + Tailwind CSS v4, featuring cinematic UI, a custom video player, and every modern performance optimization.
+<div align="center">
 
-## 🚀 Quick Start
+![StoryLearn Banner](src/assets/hero_banner.png)
 
-```bash
-cd d:\Story_Learn
-npm install
-npm run dev
-```
+**A production-grade, Netflix-style streaming platform built with React 18 + Vite 8**
 
-App runs at **http://localhost:5173** (or 5174 if port is taken).
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-latest-FF0055?logo=framer&logoColor=white)](https://www.framer.com/motion/)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
----
-
-## 📦 Production Build
-
-```bash
-npm run build
-npm run preview
-```
+</div>
 
 ---
 
-## 🏗️ Tech Stack
+## ✨ Features
+
+- 🎥 **Fullscreen cinematic video player** — custom controls, skip intro, seek bar, speed selector
+- 🏠 **Netflix-style home page** — hero section, content rows, Top 10 list, continue watching
+- 🔀 **Binge / Learn mode toggle** — single segmented pill in the navbar
+- 🔍 **Expandable search** — slides open without overlapping UI elements
+- ⌨️ **Keyboard shortcuts** — Space (play/pause), Arrow keys (seek), M (mute), F (fullscreen)
+- 💀 **Loading skeletons** — smooth shimmer placeholders for every content region
+- 📱 **Responsive layout** — looks great on desktop and tablet
+- ⚡ **Route-level code splitting** — `React.lazy + Suspense` keeps initial bundle tiny
+- 🎨 **Cyberpunk / dark aesthetic** — custom AI-generated artwork throughout
+
+---
+
+## 🖥️ Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
 | Framework | React 18 + Vite 8 |
-| Styling | Tailwind CSS v4 (`@tailwindcss/vite`) |
+| Styling | Tailwind CSS v4 (`@tailwindcss/vite`) + Inline styles |
 | Routing | React Router DOM v7 |
 | Animation | Framer Motion |
 | Fonts | Inter + Bebas Neue (Google Fonts) |
+| Bundler | Rolldown (Vite 8's Rust-based bundler) |
 
 ---
 
-## 📁 Folder Structure
+## 📁 Project Structure
 
 ```
 src/
-├── assets/           ← WebP/PNG images (AI-generated, cyberpunk theme)
+├── assets/               ← AI-generated cyberpunk PNG images
 ├── components/
-│   ├── ui/           ← Skeleton, Button, Badge, PageSkeleton
-│   ├── layout/       ← Navbar, Footer
-│   ├── home/         ← HeroSection, ContentRow, MediaCard, Top10Item
-│   └── player/       ← VideoPlayer, ControlBar, SeekBar, SkipIntro,
-│                        SpeedSelector, VolumeSlider
-├── hooks/
-│   ├── useIntersectionObserver.js
-│   ├── usePlayer.js
-│   ├── useContentData.js
-│   └── useKeyboard.js
+│   ├── ui/               ← Skeleton, Button, Badge, PageSkeleton
+│   ├── layout/           ← Navbar, Footer
+│   ├── home/             ← HeroSection, ContentRow, MediaCard, Top10Item
+│   └── player/           ← VideoPlayer, ControlBar, SkipIntro,
+│                            SpeedSelector, VolumeSlider
 ├── context/
-│   └── AppContext.jsx
-├── pages/
-│   ├── HomePage.jsx     ← Lazy loaded
-│   └── PlayerPage.jsx   ← Lazy loaded
+│   └── AppContext.jsx     ← Global mode state (binge / learn)
 ├── data/
-│   └── mockContent.js
+│   └── mockContent.js    ← Mock episode + series data
+├── hooks/
+│   ├── usePlayer.js      ← Video player state machine
+│   ├── useContentData.js ← Data fetching hook
+│   ├── useKeyboard.js    ← Keyboard shortcut bindings
+│   └── useIntersectionObserver.js ← Lazy-load trigger
+├── pages/
+│   ├── HomePage.jsx      ← Lazy-loaded home route
+│   └── PlayerPage.jsx    ← Lazy-loaded player route
 ├── utils/
-│   ├── imageLoader.js
-│   └── cn.js
-└── main.jsx
+│   ├── imageLoader.js    ← BLUR_PLACEHOLDER + formatDuration
+│   └── cn.js             ← className merger utility
+└── main.jsx              ← App entry — routing + providers
 ```
 
 ---
 
-## ⚡ Performance Checklist
+## ⚡ Performance
 
-| Optimization | Status | Details |
+| Optimization | Status | Detail |
 |---|---|---|
 | Route-level code splitting | ✅ | `React.lazy()` + `<Suspense>` on both pages |
-| Manual chunk splitting | ✅ | `vite.config.js` — vendor, router, motion, react-window |
-| Component memoization | ✅ | Every component wrapped in `React.memo()` |
-| `useCallback` on all handlers | ✅ | All event handlers stable across renders |
-| `useMemo` for derived data | ✅ | `continueWatching`, `trending`, `top10` in HomePage |
-| IntersectionObserver lazy loading | ✅ | `useIntersectionObserver` hook, fires once then disconnects |
-| MediaCard images lazy | ✅ | Only renders `<img>` after card enters viewport |
-| ContentRow data lazy | ✅ | Row skeleton shown until it enters viewport |
-| Hero image priority | ✅ | `fetchPriority="high"` + `<link rel="preload">` in HTML |
-| All other images lazy | ✅ | `loading="lazy"` + `decoding="async"` |
-| Explicit image dimensions | ✅ | `width` + `height` on every `<img>` → zero CLS |
-| Blur placeholder | ✅ | Base64 4px LQIP → smooth image fade-in |
-| Shimmer skeleton (CSS only) | ✅ | `@keyframes shimmer` — zero JS |
-| `currentTime` as ref | ✅ | No re-render during playback frames |
-| Display time 500ms throttle | ✅ | `setInterval` every 500ms, not every `timeupdate` |
-| In-memory content cache | ✅ | `Map` cache in `useContentData` survives remounts |
-| Video preload="metadata" | ✅ | Only loads duration/dimensions, not full video |
-| Video poster | ✅ | Instant visual before user presses play |
-| Navbar scroll — CSS only | ✅ | `backdrop-blur` + `bg-opacity` via single `scrolled` boolean |
-| Scrollbar hidden | ✅ | `.scrollbar-hide` — Firefox + Chrome/Safari |
-| No layout shift | ✅ | Fixed card dimensions, explicit img sizes |
-| Keyboard shortcuts | ✅ | Space/K, ←/→, M, F — `useKeyboard` hook |
-| Custom video controls | ✅ | No browser defaults — full custom ControlBar |
-| Skip Intro button | ✅ | Appears in first 90s, slides out with AnimatePresence |
-| Buffered range on seek bar | ✅ | `video.buffered` painted in dark red |
-| Buffering spinner | ✅ | `video.readyState < 3` triggers overlay |
-| Auto-hide controls | ✅ | 3s timeout, resets on mousemove |
-| Fullscreen API | ✅ | `requestFullscreen` / `exitFullscreen` with F key |
-| Context split | ✅ | Only global state in Context, fast state in hooks |
-| Page transitions | ✅ | Framer Motion `AnimatePresence` + `motion.div` |
-| Staggered card entrance | ✅ | `delay: idx * 0.06` on each card |
-| Top10 stagger | ✅ | `delay: index * 0.1` with IntersectionObserver trigger |
+| Manual chunk splitting | ✅ | `vite.config.js` — vendor, router, motion chunks |
+| Component memoization | ✅ | `memo()` on every list/card component |
+| Intersection Observer | ✅ | Images only load when entering the viewport |
+| Loading skeletons | ✅ | Shimmer placeholders on all async content |
+| CSS-only animations | ✅ | `spin` keyframe for bufering spinner |
+| Inline styles for player | ✅ | Zero Tailwind class compilation in player path |
 
 ---
 
-## 🎮 Keyboard Shortcuts (Player)
+## 🚀 Getting Started
+
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/maripilikhith/Story_Learn.git
+cd Story_Learn
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Start dev server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### 4. Build for production
+
+```bash
+npm run build
+```
+
+---
+
+## 🎮 Keyboard Shortcuts (Video Player)
 
 | Key | Action |
-|---|---|
-| `Space` / `K` | Play / Pause |
-| `→` | Skip forward 10s |
-| `←` | Skip back 10s |
+|-----|--------|
+| `Space` | Play / Pause |
+| `←` / `→` | Seek -10s / +10s |
 | `M` | Toggle mute |
 | `F` | Toggle fullscreen |
 
 ---
 
-## 🎨 Design Tokens
+## 📺 Pages & Routes
 
-| Token | Value |
-|---|---|
-| Background | `#0a0a0a` |
-| Card background | `#1a1a1a` |
-| Accent red | `#E50914` |
-| Font (body) | Inter |
-| Font (display) | Bebas Neue |
+| Route | Description |
+|-------|-------------|
+| `/` | Home page — hero, content rows, Top 10 |
+| `/player/:id` | Fullscreen video player for an episode |
+
+---
+
+## 🗂️ Mock Content
+
+All content is served from `src/data/mockContent.js` — a structured object containing:
+- **Hero** banner data
+- **Continue Watching** items (with progress %)
+- **Trending Now** items
+- **Top 10** items
+
+To connect a real backend, replace `useContentData.js` with your actual API fetch logic.
+
+---
+
+## 📄 License
+
+MIT © 2026 StoryLearn — Built as a competitive internship project.
