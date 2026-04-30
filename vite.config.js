@@ -18,7 +18,7 @@ export default defineConfig({
             return 'motion';
           }
           if (id.includes('node_modules/react-window')) {
-            return 'react-window';
+            return 'react-win dow';
           }
         },
       },
