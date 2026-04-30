@@ -102,7 +102,7 @@ const Footer = memo(function Footer() {
         {/* ── Bottom bar ───────────────────────────────────── */}
         <div className="footer-bottom">
           <p className="footer-copyright">
-            © 2024 StoryLearn Inc. All rights reserved.
+            © 2026 StoryLearn Inc. All rights reserved.
           </p>
           <div className="footer-bottom-links">
             <Link to="#" className="footer-bottom-link">Privacy</Link>
